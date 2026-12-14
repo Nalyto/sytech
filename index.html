@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="SYTECH — Software Product Company. Membangun produk digital untuk membantu bisnis bekerja lebih cerdas.">
+  <title>SYTECH — Software Product Company</title>
+  <style>
+    :root{--ink:#172033;--muted:#667085;--line:#e5e7eb;--paper:#fff;--soft:#f6f8fb;--navy:#101828;--accent:#635bff;--mint:#c8f169}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .shell{max-width:1240px;margin:auto;padding:0 28px}
+    .topbar{height:86px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:25px;font-weight:850;letter-spacing:-1.2px}
+    .brand span{color:var(--accent)}
+    .nav{display:flex;align-items:center;gap:34px}
+    .nav a{font-size:15px;font-weight:650;color:#475467;transition:.2s}
+    .nav a:hover,.nav a.active{color:var(--accent)}
+    .contact{padding:11px 17px;border-radius:10px;background:var(--navy);color:white!important}
+    .menu-btn{display:none;border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:9px}
+    .productbar{border-bottom:1px solid var(--line);background:#fff}
+    .productnav{display:grid;grid-template-columns:repeat(4,1fr);min-height:64px}
+    .productnav a{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:750;letter-spacing:-.4px;position:relative}
+    .productnav a.active:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;background:var(--accent);border-radius:4px 4px 0 0}
+    .productnav a:hover{background:var(--soft)}
+    .subnav{min-height:45px;border-bottom:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:26px;color:var(--muted);font-size:13px}
+    .subnav a:hover{color:var(--accent)}
+    .hero{padding:92px 0 82px;background:radial-gradient(circle at 78% 30%,#eeedff 0,transparent 32%),linear-gradient(180deg,#fff,#fafbff)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:65px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;color:var(--accent)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+    h1{font-size:clamp(42px,5vw,66px);line-height:1.04;letter-spacing:-3.4px;margin:20px 0 22px;max-width:700px}
+    .lead{font-size:18px;line-height:1.75;color:var(--muted);max-width:590px;margin:0}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:750;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+    .btn:hover{transform:translateY(-2px)}
+    .visual{background:var(--navy);border-radius:22px;padding:25px;color:#fff;box-shadow:0 28px 70px #10182825;min-height:340px;position:relative;overflow:hidden}
+    .visual:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#635bff;filter:blur(90px);opacity:.55;right:-80px;top:-90px}
+    .visual-head{display:flex;justify-content:space-between;align-items:center;position:relative}
+    .visual-logo{font-weight:850;font-size:20px;letter-spacing:-.7px}
+    .status{font-size:11px;color:#d5e9a2;background:#263a32;border:1px solid #486052;padding:6px 9px;border-radius:30px}
+    .visual-title{position:relative;font-size:25px;font-weight:750;margin:40px 0 8px;letter-spacing:-.8px}
+    .visual-caption{position:relative;color:#aab4c5;font-size:13px}
+    .tiles{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+    .tile{border:1px solid #344158;background:#ffffff0b;border-radius:13px;padding:15px 12px;min-height:88px}
+    .tile b{display:block;font-size:18px;margin-bottom:7px}
+    .tile span{font-size:11px;color:#b7c1d0}
+    .section{padding:74px 0}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 34px}
+    .section-head h2{font-size:34px;letter-spacing:-1.4px;margin:0 0 12px}
+    .section-head p{color:var(--muted);line-height:1.7;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border:1px solid var(--line);border-radius:16px;padding:24px;background:white;transition:.2s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #1018280d}
+    .card-mark{width:42px;height:42px;border-radius:12px;background:#eeedff;color:var(--accent);display:grid;place-items:center;font-weight:850;margin-bottom:19px}
+    .card h3{font-size:19px;margin:0 0 9px}
+    .card p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 17px}
+    .card a{font-size:13px;font-weight:750;color:var(--accent)}
+    .about{background:var(--soft)}
+    .about-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .about h2{font-size:36px;letter-spacing:-1.5px;margin:0 0 16px}
+    .about p{color:var(--muted);line-height:1.8;margin:0}
+    .principles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .principle{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px}
+    .principle b{display:block;margin-bottom:6px}
+    .principle span{font-size:12px;line-height:1.6;color:var(--muted)}
+    footer{background:var(--navy);color:white;padding:28px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    footer p{margin:0;color:#aab4c5;font-size:12px}
+    @media(max-width:760px){
+      .shell{padding:0 18px}.topbar{height:70px}.menu-btn{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:18px 22px;border-bottom:1px solid var(--line);z-index:5;flex-direction:column;align-items:stretch;gap:18px}.nav.open{display:flex}
+      .productnav{min-height:58px}.productnav a{font-size:15px}.subnav{gap:15px;flex-wrap:wrap;padding:12px 8px;font-size:12px}
+      .hero{padding:60px 0}.hero-grid,.about-row{grid-template-columns:1fr;gap:38px}h1{font-size:46px;letter-spacing:-2.4px}.lead{font-size:16px}.visual{min-height:300px;padding:20px}.tiles{gap:7px}.tile{padding:12px 9px}.tile b{font-size:15px}.tile span{font-size:10px}
+      .section{padding:58px 0}.section-head h2,.about h2{font-size:29px}.cards{grid-template-columns:1fr}.principles{grid-template-columns:1fr 1fr}.footer-row{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#home" aria-label="SYTECH Home">SY<span>TECH</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="nav" id="mainNav">
+      <a class="active" href="#home">Beranda</a>
+      <a href="#products">Produk</a>
+      <a href="#about">Tentang</a>
+      <a class="contact" href="mailto:hello@sytech.id">Hubungi Kami</a>
+    </nav>
+  </header>
+
+  <div class="productbar">
+    <nav class="productnav" aria-label="Produk SYTECH">
+      <a class="active" href="#home">SYTECH</a>
+      <a href="#nalyto">Nalyto</a>
+      <a href="#nexora">Nexora</a>
+      <a href="#temu">Temu</a>
+    </nav>
+  </div>
+  <div class="subnav" id="productSubnav">
+    <a href="#products">Semua Produk</a>
+    <a href="#about">Tentang SYTECH</a>
+    <a href="mailto:hello@sytech.id">Kontak</a>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Software Product Company</div>
+          <h1>Membangun teknologi untuk ide yang terus berkembang.</h1>
+          <p class="lead">SYTECH adalah rumah bagi produk digital yang dirancang untuk membantu individu dan bisnis bekerja lebih terarah, efisien, dan terhubung.</p>
+          <div class="actions">
+            <a class="btn primary" href="#products">Jelajahi Produk</a>
+            <a class="btn" href="#about">Kenali SYTECH</a>
+          </div>
+        </div>
+        <div class="visual" aria-label="Ilustrasi ekosistem produk SYTECH">
+          <div class="visual-head"><div class="visual-logo">SYTECH<span style="color:#c8f169">.</span></div><span class="status">Digital Product Ecosystem</span></div>
+          <div class="visual-title">One ecosystem.<br>Multiple solutions.</div>
+          <div class="visual-caption">Produk berbeda, satu visi: membuat pekerjaan lebih baik.</div>
+          <div class="tiles">
+            <div class="tile"><b>Nalyto</b><span>Social Media Intelligence</span></div>
+            <div class="tile"><b>Nexora</b><span>Business Management</span></div>
+            <div class="tile"><b>Temu</b><span>Digital Invitation</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="products">
+      <div class="section-head">
+        <h2>Produk dalam ekosistem SYTECH</h2>
+        <p>Setiap produk hadir untuk kebutuhan yang berbeda, dengan pengalaman yang sederhana dan fungsional.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="nalyto">
+          <div class="card-mark">N</div><h3>Nalyto</h3>
+          <p>Social Media Growth Analyzer untuk membantu mengelola data, menganalisis performa konten, dan merencanakan strategi media sosial.</p>
+          <a href="https://nalyto.github.io/Growth-Scope/">Jelajahi Nalyto ↗</a>
+        </article>
+        <article class="card" id="nexora">
+          <div class="card-mark">NX</div><h3>Nexora</h3>
+          <p>Solusi pengelolaan operasional bisnis dalam satu sistem, mulai dari data usaha hingga pemantauan aktivitas dan performa.</p>
+          <a href="https://github.com/Nalyto/NEXORA">Lihat Nexora ↗</a>
+        </article>
+        <article class="card" id="temu">
+          <div class="card-mark">T</div><h3>Temu</h3>
+          <p>Platform undangan digital yang membantu membuat, mengatur, dan membagikan undangan untuk berbagai momen.</p>
+          <a href="https://github.com/Nalyto/Tahlilink">Lihat Temu ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="shell about-row">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Tentang Kami</div>
+          <h2>Teknologi yang dekat dengan kebutuhan nyata.</h2>
+          <p>SYTECH mengembangkan dan menaungi produk perangkat lunak dengan fokus pada pengalaman pengguna, pemecahan masalah, dan pengembangan berkelanjutan. Kami percaya teknologi yang baik bukan sekadar kompleks, tetapi memberi manfaat yang terasa.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><b>Useful by design</b><span>Berangkat dari masalah dan kebutuhan pengguna.</span></div>
+          <div class="principle"><b>Simple experience</b><span>Fitur kuat dengan alur yang mudah dipahami.</span></div>
+          <div class="principle"><b>Built to grow</b><span>Dikembangkan agar siap mengikuti kebutuhan baru.</span></div>
+          <div class="principle"><b>One ecosystem</b><span>Produk mandiri dalam satu visi perusahaan.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-row"><a class="brand" href="#home">SY<span style="color:#c8f169">TECH</span></a><p>© <span id="year"></span> SYTECH. All rights reserved.</p></div>
+  </footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const mainNav=document.getElementById('mainNav');
+    menuBtn.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+    mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
